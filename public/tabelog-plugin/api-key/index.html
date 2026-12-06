@@ -60,8 +60,9 @@
   <h3>5. 1 日の上限を付ける（費用をゼロに抑える設定）</h3>
   <p>
     <a href="https://console.cloud.google.com/google/maps-apis/quotas">Google Maps Platform の「割り当て」のページ</a>で API に「Places API (New)」を選び、
-    Text Search の <strong>1 日あたりのリクエスト数</strong>の上限を <code>33</code> に下げます。
+    <code>SearchTextRequest</code> の<strong>1 日あたり（per day）</strong>の上限を <code>33</code> に下げます。
   </p>
+  <p>初期値は 1 日 75,000 件で、そのままだと無料の範囲を超えて請求されることがあります。1 分あたり（per minute）の項目ではなく、1 日あたりのほうを変えてください。</p>
   <p>
     上限に達すると、その日（太平洋時間の 0 時、日本時間の 16〜17 時まで）は Google がリクエストを断るので、それ以上は請求されません。
     Google も費用の上限の付け方として<a href="https://developers.google.com/maps/billing-and-pricing/manage-costs">この方法を案内しています</a>。
