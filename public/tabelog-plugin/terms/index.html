@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>利用規約・プライバシーポリシー | 食べログ GoogleMap評価追加</title>
+  <meta name="description" content="Chrome 拡張「食べログ GoogleMap評価追加」の利用規約とプライバシーポリシー。">
+  <link rel="icon" type="image/png" href="/icon_v3.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <p class="eyebrow"><a href="/">aitaro.dev</a> / 食べログ GoogleMap評価追加</p>
+  <h1>利用規約・プライバシーポリシー</h1>
+  <p>
+    この規約は、Chrome 拡張「<a href="https://chromewebstore.google.com/detail/chiajkmgndamdhdpfifldnkajpocgfng">食べログ GoogleMap評価追加</a>」（以下「本拡張」）の利用条件と、本拡張が扱う情報について定めます。
+    本拡張は茶屋 愛太郎（以下「作者」）が個人で提供しています。
+  </p>
+
+  <h2>Google Maps の利用について</h2>
+  <p>
+    本拡張は、Google Maps Platform（Places API）を使って Google マップ上の店の評価を取得し、食べログの店舗ページに表示します。
+    本拡張を使うことで、利用者は次の Google の規約とポリシーにも従うことになります。
+  </p>
+  <ul>
+    <li><a href="https://maps.google.com/help/terms_maps/">Google マップ / Google Earth 追加利用規約</a></li>
+    <li><a href="https://policies.google.com/privacy">Google プライバシー ポリシー</a></li>
+  </ul>
+  <p>表示する評価は Google マップのものです。本拡張は食べログ（株式会社カカクコム）および Google とは関係がありません。</p>
+
+  <h2>無料枠と利用者の API キー</h2>
+  <ul>
+    <li>API キーを登録していない場合、作者の API キーで評価を取得します。作者のキーには 1 日の上限があり、上限に達するとその日は評価を表示しません。</li>
+    <li>利用者が自分の API キーを登録した場合、そのキーで Google に直接リクエストします。そのキーの利用料金は、キーを発行した利用者の Google Cloud の請求先アカウントに請求されます。</li>
+  </ul>
+
+  <h2>扱う情報</h2>
+  <table>
+    <tr><th>情報</th><th>送り先・保存先</th><th>目的</th></tr>
+    <tr>
+      <td>開いた食べログの店舗ページの店名</td>
+      <td>キー未登録: 作者のサーバー（Google Cloud Functions）経由で Google<br>キー登録済み: Google に直接</td>
+      <td>店を検索して評価を取得するため</td>
+    </tr>
+    <tr>
+      <td>利用者の API キー</td>
+      <td>利用者の Chrome の中（拡張の保存領域）。Google にのみ送信</td>
+      <td>利用者のキーで評価を取得するため</td>
+    </tr>
+  </table>
+  <ul>
+    <li>作者のサーバーは、障害の調査のため、検索した店名を Google Cloud のログに一定期間記録します。氏名・メールアドレスなど、利用者個人を特定する情報は受け取りません。通信の性質上、アクセス元の IP アドレスは Google Cloud に記録されることがあります。</li>
+    <li>閲覧履歴の収集、広告、アクセス解析は行いません。取得した評価は保存（キャッシュ）しません。</li>
+    <li>利用者の API キーは作者のサーバーには送りません。拡張の設定画面で「削除」を押すと、Chrome から消去されます。</li>
+  </ul>
+
+  <h2>免責</h2>
+  <ul>
+    <li>本拡張は無償で、現状のまま提供します。評価の正確さ、店の特定の正しさ、継続的な提供を保証しません。</li>
+    <li>食べログや Google の仕様変更により、予告なく動作しなくなることがあります。</li>
+    <li>本拡張の利用によって生じた損害（利用者の API キーの利用料金を含む）について、作者は責任を負いません。利用者のキーには、<a href="../api-key/">手順書</a>のとおり 1 日の上限を付けてください。</li>
+  </ul>
+
+  <h2>変更</h2>
+  <p>この規約は、必要に応じてこのページで変更します。</p>
+  <p>制定: 2026 年 12 月 6 日</p>
+
+  <footer>
+    <p><a href="../api-key/">自分の API キーを作る</a> ・ <a href="/">aitaro.dev</a></p>
+  </footer>
+</main>
+</body>
+</html>

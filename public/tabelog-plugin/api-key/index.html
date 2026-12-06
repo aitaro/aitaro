@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自分の API キーを作る | 食べログ GoogleMap評価追加</title>
+  <meta name="description" content="Chrome 拡張「食べログ GoogleMap評価追加」で使う Google Maps Platform の API キーを、無料の範囲で作る手順。">
+  <link rel="icon" type="image/png" href="/icon_v3.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <p class="eyebrow"><a href="/">aitaro.dev</a> / 食べログ GoogleMap評価追加</p>
+  <h1>自分の API キーを作る</h1>
+  <p>
+    Chrome 拡張「<a href="https://chromewebstore.google.com/detail/chiajkmgndamdhdpfifldnkajpocgfng">食べログ GoogleMap評価追加</a>」は、
+    キーを登録しなくても作者の無料枠で動きます。ただ、無料枠は利用者全員で共有していて、1 日の上限に達すると食べログに「本日の無料枠終了」と出ます。
+    自分の Google Maps Platform の API キーを登録すれば、その日の残りも自分の枠で使えます。
+  </p>
+
+  <div class="box">
+    <p><strong>かかる時間:</strong> 10 分ほど</p>
+    <p><strong>用意するもの:</strong> Google アカウントとクレジットカード（Google Cloud の請求先アカウントの登録に要ります）</p>
+    <p><strong>費用:</strong> 下の手順 5 で 1 日の上限を付ければ、無料の範囲を超えて請求されることはありません。</p>
+  </div>
+
+  <h2>無料で使える量</h2>
+  <p>
+    この拡張は店の評価（rating）を取るため、Google の料金表では Places API (New) の「Text Search Enterprise」に当たります。
+    無料なのは<strong>月 1,000 件まで</strong>です（2026 年 12 月時点。最新は<a href="https://developers.google.com/maps/billing-and-pricing/pricing">公式の料金表</a>で確かめてください）。
+  </p>
+  <table>
+    <tr><th>1 日の上限</th><th>1 か月で</th><th>費用</th></tr>
+    <tr><td>33 件</td><td>約 1,000 件</td><td>無料の範囲</td></tr>
+  </table>
+  <p>食べログの店舗ページを 1 回開くと 1 件です。1 日に 33 店を超えて見る日がなければ、33 件で足ります。</p>
+  <div class="box warn">
+    <p><strong>注意:</strong> 同じ請求先アカウントで、ほかにも Google Maps Platform を使っている場合は、無料の量が合算されることがあります。この拡張専用の請求先アカウント・プロジェクトにしておくと確実です。</p>
+  </div>
+
+  <h2>手順</h2>
+
+  <h3>1. Google Cloud のプロジェクトを作る</h3>
+  <p><a href="https://console.cloud.google.com/projectcreate">プロジェクトの作成ページ</a>を開き、名前（例: <code>tabelog-gmap</code>）を付けて作成します。以降の手順は、画面上部でこのプロジェクトが選ばれている状態で進めます。</p>
+
+  <h3>2. 請求先アカウントを登録する</h3>
+  <p><a href="https://console.cloud.google.com/billing">お支払いのページ</a>で請求先アカウントを作り、カードを登録して、手順 1 のプロジェクトにリンクします。無料の範囲だけで使う場合も、Google の仕組み上この登録が要ります。</p>
+
+  <h3>3. Places API (New) を有効にする</h3>
+  <p><a href="https://console.cloud.google.com/apis/library/places.googleapis.com">Places API (New) のページ</a>を開き、「有効にする」を押します。</p>
+  <p>名前の似た「Places API」（旧版）ではなく、<strong>(New) の付いたほう</strong>です。旧版は新しいプロジェクトでは有効にできません。</p>
+
+  <h3>4. API キーを作って、使い道を絞る</h3>
+  <ol>
+    <li><a href="https://console.cloud.google.com/apis/credentials">認証情報のページ</a>で「認証情報を作成」→「API キー」を選びます。</li>
+    <li>できたキーの編集画面を開き、「API の制限」で「キーを制限」を選んで、<strong>Places API (New) だけ</strong>にチェックを入れて保存します。キーが漏れても、ほかの API には使えなくなります。</li>
+    <li>「アプリケーションの制限」は「なし」のままにします。Google には Chrome 拡張向けの制限の種類がないためです。代わりに、次の手順 5 で使える量に上限を付けます。</li>
+  </ol>
+
+  <h3>5. 1 日の上限を付ける（費用をゼロに抑える設定）</h3>
+  <p>
+    <a href="https://console.cloud.google.com/google/maps-apis/quotas">Google Maps Platform の「割り当て」のページ</a>で API に「Places API (New)」を選び、
+    Text Search の <strong>1 日あたりのリクエスト数</strong>の上限を <code>33</code> に下げます。
+  </p>
+  <p>
+    上限に達すると、その日（太平洋時間の 0 時、日本時間の 16〜17 時まで）は Google がリクエストを断るので、それ以上は請求されません。
+    Google も費用の上限の付け方として<a href="https://developers.google.com/maps/billing-and-pricing/manage-costs">この方法を案内しています</a>。
+    予算のアラートは通知だけで、利用は止まらない点に注意してください。
+  </p>
+
+  <h3>6. 拡張に登録する</h3>
+  <ol>
+    <li>Chrome のツールバーで拡張のアイコンを押すと、設定画面が開きます（食べログの「キー登録」のリンクからも開けます）。</li>
+    <li>手順 4 のキーを貼り付けて「保存」を押します。</li>
+    <li>「動作を試す」を押し、評価が表示されれば完了です。</li>
+  </ol>
+
+  <h2>よくある質問</h2>
+  <h3>キーはどこに送られますか？</h3>
+  <p>キーはお使いの Chrome の中（拡張の保存領域）にだけ保存され、評価を取るときに Google（<code>places.googleapis.com</code>）へ送るだけです。作者のサーバーには送りません。</p>
+  <h3>「キーのエラー」と出ます</h3>
+  <p>手順 3 で Places API (New) が有効になっているか、手順 4 の「API の制限」で Places API (New) にチェックが入っているかを確かめてください。有効にしてから使えるようになるまで、数分かかることがあります。</p>
+  <h3>「キーの上限到達」と出ます</h3>
+  <p>手順 5 の 1 日の上限に達しています。翌日（日本時間の夕方）に戻ります。</p>
+  <h3>キーを消したい</h3>
+  <p>拡張の設定画面で「削除」を押すと、作者の無料枠に戻ります。キーそのものは<a href="https://console.cloud.google.com/apis/credentials">認証情報のページ</a>で削除できます。</p>
+
+  <footer>
+    <p><a href="../terms/">利用規約・プライバシーポリシー</a> ・ <a href="/">aitaro.dev</a></p>
+  </footer>
+</main>
+</body>
+</html>
